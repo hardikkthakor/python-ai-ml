@@ -617,3 +617,4 @@ message = [GoogleLogin(), EmailLogin()]
 for m in message:
     m.authenticate()
 
+

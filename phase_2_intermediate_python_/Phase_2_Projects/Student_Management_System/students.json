@@ -1,0 +1,37 @@
+[
+    {
+        "ID": 21,
+        "name": "Hardik",
+        "age": 23,
+        "course": "Python Developer",
+        "marks": 98
+    },
+    {
+        "ID": 9,
+        "name": "Bhoomi",
+        "age": 21,
+        "course": "Java Developer",
+        "marks": 93
+    },
+    {
+        "ID": 48,
+        "name": "Neha",
+        "age": 21,
+        "course": "Cyber Security",
+        "marks": 70
+    },
+    {
+        "ID": 51,
+        "name": "Neel",
+        "age": 21,
+        "course": "Graphic Design",
+        "marks": 85
+    },
+    {
+        "ID": 22,
+        "name": "Anjali",
+        "age": 21,
+        "course": "Mern Stack Developer",
+        "marks": 70
+    }
+]

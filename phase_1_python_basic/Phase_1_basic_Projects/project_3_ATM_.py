@@ -4,62 +4,85 @@
                                     #PROJECT-3  ATM SYSTEM
                         #=========================================
 
-try:
-    accounts = {
-        "name": "Hardik Thakor",
-        "pin": 3899,
-        "balance": 110000.00
-    }
+balance = 10000
+transactions = []
 
-    print("--------Welcome To The ATM--------")
-    attempt = 0
-    max_attempts = 3
-    running = False
-    while attempt < max_attempts:
-        user_pin= int(input("Enter Your PIN :"))
+def check_balance():
+    print(f"Your Current Balance: ₹{balance}")
 
-        if accounts["pin"] == user_pin:
-            print("Welcome", accounts["name"])
-            running = True
-            break   
+def deposit_balance():
+    global balance, transactions
+    try:
+        amount = int(input("Enter Deposit Amount: "))
+
+        if amount > 0:
+            balance += amount    
+            transactions.append(f"Deposited: ₹{amount}")
+
+            print(f"₹{amount} Deposit Successful!")
+            print(f"Updated Balance:₹{balance}")
+
         else:
-            attempt += 1
-            remaining = max_attempts - attempt
-            if remaining == 0:
-                print("Access Denied")
-                
-            else:
-                print("Incorrect PIN")
+            print("Invalid Amount: Please Enter Valid Amount!!")
+
+    except ValueError:
+        print("Invalid Input: Please Enter Valid Input!")
+
+def withdraw_balance():
+    global balance, transactions
+    try:
+        amount = int(input("Enter Withdraw amount: "))
 
 
-    while running:
-            print("====== ATM MENU========")
-            print("1.Check Balance")
-            print("2.Deposite")
-            print("3.Withdraw")
-            print("4.Exit")
+        if amount <= 0:
+            print("amount must be greater than zero!")
+        
+        elif amount > balance:
+            print("Insufficient Balance!")
 
-            choice = input("Enter Your Choice :")
+        else:
+            balance -= amount
+            transactions.append(f"Withdrawn: ₹{amount}")
 
-            if choice == "1":
-                print("Current Balance :",accounts["balance"])
-            elif choice =="2":
-                amount = int(input("Enter Deposite Amount :"))
-                accounts["balance"] += amount
-                print("Your Balance :", amount, "New Balance", accounts["balance"])
+            print(f"₹{amount} withdrawal Successful!")
+            print(f"Updated Balance: ₹{balance}")
 
-            elif choice == "3":
-                Withdraw_amount = int(input("Enter Withdraw Amount :"))
+    except ValueError:
+        print("Invalid Input: Please Enter Valid Input!")
 
-                if Withdraw_amount <= accounts["balance"]:
-                    accounts["balance"] -= Withdraw_amount
-                    print("Withdraw Amount", Withdraw_amount, "Current Balance :", accounts["balance"])
-                else:
-                    print("Insufficient balance")
-            elif choice == "4":
-                print("Thank you for using our ATM!")
-                running = False
-            else:
-                print("Invalid Choice")
-except ValueError:
-    print("Invalid Input")
+
+def view_transaction_history():
+
+    if len(transactions) == 0:
+        print("No Transactions Available!")
+
+    else:
+        print("========== TRANSACTION HISTORY ==========\n")
+        
+        for index, t in enumerate(transactions, start=1):
+                print(f"{index}. {t}")
+
+while True:
+    print("========== ATM SYSTEM ==========")
+
+    print("1. Check Balance")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. View Transaction History")
+    print("5. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        check_balance()
+    elif choice == "2":
+        deposit_balance()
+    elif choice == "3":
+        withdraw_balance()
+    elif choice == "4":
+        view_transaction_history()
+    elif choice == "5":
+        print("GoodBye...")
+        break
+    else:
+        print("Invalid Choice!!")

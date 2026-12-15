@@ -1996,7 +1996,7 @@ for category, amount in category_totals.items():
 """
 
 
-#Exercise 1 — Number Analyzer
+"""#Exercise 1 — Number Analyzer
 
 num1 = int(input("Enter Number 1 :"))
 num2 = int(input("Enter Number 2 :"))
@@ -2075,4 +2075,328 @@ try:
 except ValueError:
     print("Invalid Input")
 except ZeroDivisionError:
-    print("cannot divide by Zero")
+    print("cannot divide by Zero")"""
+
+
+
+#7-12-2026
+
+"""#Exercise 1 — Personal Information
+
+# Takes your name, age and city as input.
+# Converts age into an integer.
+# Prints all information in a clean format.
+# Prints the data type of each variable.
+
+name = input("Enter Name: ")
+age = int(input("Enter Age: "))
+city = input("Enter City: ")
+
+print(f"Name: {name}\nAge: {age} \nCity: {city}")
+print(type(name))
+print(type(age))
+print(type(city))"""
+
+
+#Exercise 2 — Simple Calculator
+"""try:
+    num1 = int(input("Enter Number 1: "))
+    operator = input("Enter Operator (+, -, *, /): ")
+    num2 = int(input("Enter Number 2: "))
+
+    if operator == "+":
+        result = num1 + num2
+    elif operator == "-":
+        result = num1 - num2
+    elif operator == "*":
+        result = num1 * num2
+    elif operator == "/":
+            result = num1 / num2
+    else:
+        print("Invalid Operator!")
+    print(f"Result: {result}")
+except ZeroDivisionError:
+        print("Cannot divide by zero!")"""
+
+
+"""#Exercise 3 — Number Analyzer
+
+num = int(input("Enter Number: "))
+
+if num > 0:
+    print("Positive Number")
+elif num < 0:
+    print("Negative Number")
+else:
+    print("Zero")
+
+if num % 2 == 0:
+    print("Even")
+else:
+    print("Odd")
+
+for i in range(1,11):
+    print(num,"x", i, "=", num * i)
+
+count = 0
+digit_sum = 0
+
+while num > 0:
+    digit = num % 10
+    digit_sum += digit
+    count += 1
+    num //= 10
+print(f"Count: {count}")
+print(f"Digit Sum: {digit_sum}")"""
+
+
+"""#Exercise 4 — List Manager
+numbers = []
+
+def add_number():
+    num = int(input("Enter Number: "))
+    numbers.append(num)
+    print("Number Added Successfully.")
+
+def display_all_numbers():
+    if len(numbers) == 0:
+        print("Numbers list is empty!")
+    else:
+        print(f"Numbers: {numbers}")
+
+def find_total():
+    total = sum(numbers)
+    print(f"Total: {total}")
+
+def find_largest_smallest():
+    largest = float("-inf")
+    smallest = float("inf")
+
+    for num in numbers:
+        if num > largest:
+            largest = num
+        elif num < smallest:
+            smallest = num
+    
+    print(f"Largest: {largest} | Smallest: {smallest}")
+
+def count_even_odd():
+    even = 0
+    odd = 0
+
+    for num in numbers:
+        if num % 2 == 0:
+            even += 1
+        else:
+            odd += 1
+        
+    print(f"Even Count: {even} | Odd Count: {odd}")
+
+def search_number():
+
+    search = int(input("Search Number: "))
+
+    if search in numbers:
+        print("Number Found!")
+    else:
+        print("Number does not exist!")
+
+def remove_number():
+    num = int(input("Enter Number to delete: "))
+    if num in numbers:
+        numbers.remove(num)
+        print("Number Deleted Successfully.")
+    else:
+        print("Number Not found!")
+
+while True:
+    print("------ List Manager ------")
+    print("1. Add Number")
+    print("2. Display All Numbers")
+    print("3. Find Total")
+    print("4. Find Largest - Smallest")
+    print("5. Count Even - Odd")
+    print("6. Search Number")
+    print("7. Remove Number")
+    print("8. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        add_number()
+    elif choice == "2":
+        display_all_numbers()
+    elif choice == "3":
+        find_total()
+    elif choice == "4":
+        find_largest_smallest()
+    elif choice == "5":
+        count_even_odd()
+    elif choice == "6":
+        search_number()
+    elif choice == "7":
+        remove_number()
+    elif choice == "8":
+        print("Exiting...")
+        break
+    else:
+        print("Invalid Choice!")"""
+
+
+"""#Exercise 5 — Collection Practice
+
+weekdays = ("Monday", "Tuesday", "Thursday", "Wednesday", "Friday", "Saturday", "Sunday")
+print(weekdays)
+
+numbers = {10,20,30,40,30,20,10}
+print(numbers)
+print(40 in numbers)
+
+students = {
+    "name": "Hardik",
+    "age": 23,
+    "marks": 90
+}
+print("==== STUDENT INFO ====")
+for key, value in students.items():
+    print(f"{key} : {value}")"""
+
+
+"""#Exercise 6 — Text Analyzer
+
+sentence = input("Enter Sentence: ")
+
+print(f"Uppercase: {sentence.upper()}")
+print(f"Lowercase: {sentence.lower()}")
+print(f"Total Char: {len(sentence)}")
+
+words = sentence.split()
+print(f"Total Words: {len(words)}")
+
+vowels = "aeiouAEIOU"
+vowels_count = 0
+for char in sentence:
+    if char in vowels:
+        vowels_count += 1
+print(f"Vowels Count: {vowels_count}")
+
+print("python" in words)
+print(sentence.replace("p", "a"))"""
+
+
+#phase-2 
+
+"""#Exercise 7 — Contact Manager with JSON
+
+import json
+contacts = []
+
+def load_contacts():
+    global contacts
+    try:
+        with open("contacts.json","r") as file:
+            contacts = json.load(file)
+    except FileNotFoundError:
+        contacts = []
+        print("File Not Found!!")
+
+def save_contacts():
+    with open("contacts.json", "w") as file:
+        json.dump(contacts, file, indent=4)
+
+def add_contact():
+    try:
+        name = input("Enter Name: ")
+        number = int(input("Enter Mobile Number: "))
+        email = input("Enter E-mail Address: ")
+
+        info = {
+            "name": name,
+            "number": number,
+            "email": email
+        }
+        contacts.append(info)
+        save_contacts()
+        print("Contact Information Added Successfully.")
+    except ValueError:
+        print("Invalid Input: Please Enter Valid Input!")
+
+
+def view_all_contacts():
+    
+    if len(contacts) == 0:
+        print("Contact Book is Empty!")
+    else:
+        print("======== ALL CONTACTS INFORMATION ========")
+        for index, contact in enumerate(contacts, start= 1):
+            print(f"{index}. {contact['name']} | {contact['number']} | {contact['email']}")
+
+def search_contact():
+    search = input("Search Name: ").strip().lower()
+
+    for contact in contacts:
+        if contact['name'].lower() == search:
+            print(f"{contact['name']} | {contact['number']} | {contact['email']}")
+            return
+    else:
+        print("Contact Not Found!!")
+def update_contact():
+    name = input("Search Name: ").strip().lower()
+
+    for contact in contacts:
+        if contact['name'].lower() == name:
+            new_number = int(input("Enter New Contact Number: "))
+            new_email = input("Enter New E-mail add: ")
+
+            if new_number:
+                contact["number"] = new_number
+            if new_email:
+                contact["email"] = new_email
+            
+            print("Contact Updated Successfully.")
+            return
+    else:
+        print("Contact Not Found!!")
+
+def delete_contact():
+    name = input("Search Name: ").strip().lower()
+
+    for index, contact in enumerate(contacts):
+        if contact['name'].lower() == name:
+            deleted = contacts.pop(index)
+            save_contacts()
+            print("Contact Deleted Successfully.")
+            return
+
+    print("Contact Not Found!!")
+
+while True:
+    print("======== CONTACT BOOK =========")
+    print("1. Add Contact")
+    print("2. View All Contacts")
+    print("3. Search Contact")
+    print("4. Update Contact")
+    print("5. Delete Contact")
+    print("6. Exit")
+
+    choice = input("Enter Choice: ")
+
+    if choice == "1":
+        add_contact()
+    elif choice == "2":
+        view_all_contacts()
+    elif choice == "3":
+        search_contact()
+    elif choice == "4":
+        update_contact()
+    elif choice == "5":
+        delete_contact()
+    elif choice == "6":
+        print("Exiting...")
+        load_contacts()
+    else:
+        print("Invalid Choice!!")"""
+
+
+#Exercise 8 — Create Your Own Module
+

@@ -1,13 +1,17 @@
 
+#Exercise 8 — Create Your Own Module
 
-
-#1
-
-def add(a, b):
+def addition(a, b):
     return a + b
 
-def subtract(a, b):
+def subtraction(a, b):
     return a - b
 
-def multiply(a, b):
+def multiplication(a, b):
     return a * b
+
+def division(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
+    else:
+        return a / b

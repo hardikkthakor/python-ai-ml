@@ -1,0 +1,30 @@
+[
+    {
+        "ID": 1,
+        "title": "Travel",
+        "amount": 19000,
+        "category": "Picnic",
+        "date": "04/06/2026"
+    },
+    {
+        "ID": 2,
+        "title": "Food",
+        "amount": 1500,
+        "category": "Dinner",
+        "date": "10/12/2026"
+    },
+    {
+        "ID": 3,
+        "title": "Travel",
+        "amount": 9000,
+        "category": "Picnic",
+        "date": "12/10/2026"
+    },
+    {
+        "ID": 4,
+        "title": "Fuel",
+        "amount": 1100,
+        "category": "Petrol Cost",
+        "date": "1/12/2026"
+    }
+]
