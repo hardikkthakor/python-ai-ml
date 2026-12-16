@@ -34,14 +34,11 @@ These percentages are for this learning project only.
 
 ## Project Structure
 
-```text
 Employee Payroll Management System/
-│
-├── main.py
-├── employees.json
-├── README.md
-└── .gitignore
-```
+|-- main.py
+|-- employees.json
+|-- README.md
+|-- .gitignore
 
 ## How to Run
 
